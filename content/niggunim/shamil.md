@@ -10,6 +10,11 @@ performances:
     youtube: "https://www.youtube.com/watch?v=vAywTQ0dIiM"
   - title: "אברהם פריד"
     youtube: "https://www.youtube.com/watch?v=AopoD-H3kXM"
+era: "rebbe"
+lane: "rebbeim"
+origin: "הרבי לימד בשמחת תורה תשי״ט"
+color: "#c9402b"
+mood: "געגועים"
 tags: ["ניגוני הרבי", "געגועים", "ללא מילים", "ממקומך"]
 sheetMusic: "https://www.nigunimbimbom.org/2110"
 sources:

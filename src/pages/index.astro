@@ -1,69 +1,181 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection, getEntry } from 'astro:content';
-import { t } from '../i18n';
+import { getCollection } from 'astro:content';
+import { t, type MessageKey } from '../i18n';
+import { youtubeId } from '../youtube';
 
-const community = await getEntry('community', 'main');
-const niggunim = (await getCollection('niggunim', ({ data }) => !data.draft)).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title, 'he'),
-);
+const ERAS = ['besht', 'alter-rebbe', 'mitteler-rebbe', 'tzemach-tzedek', 'rashab-rayatz', 'rebbe'] as const;
+const PALETTE = ['#c9402b', '#f2a516', '#2f7d6d', '#4057c9', '#9b3fa8', '#d9617a'];
+// Dark text on light note colors, white text on the others.
+const LIGHT = new Set(['#f2a516']);
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const niggunim = (await getCollection('niggunim', ({ data }) => !data.draft)).sort((a, b) => {
+  // Order by generation, then by name, so the staff reads like the chain.
+  const ea = a.data.era ? ERAS.indexOf(a.data.era) : 99;
+  const eb = b.data.era ? ERAS.indexOf(b.data.era) : 99;
+  return ea - eb || a.data.title.localeCompare(b.data.title, 'he');
+});
+
+const songs = niggunim.map((n, i) => {
+  const color = n.data.color ?? PALETTE[i % PALETTE.length];
+  const videos = n.data.performances
+    .map((p) => ({ id: youtubeId(p.youtube), title: p.title }))
+    .filter((v) => v.id);
+  return {
+    id: n.id,
+    href: `${base}/niggunim/${n.id}/`,
+    title: n.data.title,
+    origin: n.data.origin ?? n.data.composer ?? '',
+    mood: n.data.mood ?? n.data.tags[0] ?? '',
+    era: n.data.era,
+    lane: n.data.lane,
+    color,
+    onColor: LIGHT.has(color.toLowerCase()) ? '#1f2a44' : '#ffffff',
+    videos,
+  };
+});
+
+// Staff: spread the notes across the width, heights follow a melody-like pattern.
+const STAFF_Y = [56, 8, 98, 30, 74, 0, 88, 44];
+const staffNotes = songs.map((s, i) => ({
+  ...s,
+  right: songs.length === 1 ? 50 : 16 + (i * 70) / (songs.length - 1),
+  top: STAFF_Y[i % STAFF_Y.length],
+}));
+
+// Chain: one column per era; niggunim sharing an era and lane sit side by side.
+const eraRight = (i: number) => 6 + i * 17.6;
+const chainCards = songs
+  .filter((s) => s.era)
+  .map((s) => {
+    const eraIndex = ERAS.indexOf(s.era!);
+    const siblings = songs.filter((o) => o.era === s.era && o.lane === s.lane);
+    const pos = siblings.indexOf(s);
+    // Cards are 190px wide; side-by-side siblings are spaced 205px apart.
+    const shift = (pos - (siblings.length - 1) / 2) * 205;
+    return { ...s, right: eraRight(eraIndex), shift };
+  });
 ---
-<Base>
-  <section class="hero">
-    <h1>{community?.data.tagline}</h1>
-    <p>{community?.data.intro}</p>
+<Base theme="teal">
+  <section class="hero wrap">
+    <span class="kicker">{t('hero.kicker')}</span>
+    <h1>{t('hero.quote')}</h1>
+    <p class="attribution">{t('hero.attribution')}</p>
+    <p class="hint">{t('hero.hint')}</p>
   </section>
 
-  <div class="search">
-    <label for="q" class="visually-hidden">{t('list.search.label')}</label>
-    <input id="q" type="search" placeholder={t('list.search.placeholder')} autocomplete="off" />
-    <span class="count"><span id="count">{niggunim.length}</span> {t('list.count')}</span>
-  </div>
+  <section class="staff" aria-label={t('nav.home')}>
+    <div class="staff-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="clef" aria-hidden="true">𝄞</span>
+    {staffNotes.map((n) => (
+      <a class="note" href={n.href} style={`right:${n.right}%;top:${n.top}px;--c:${n.color}`}>
+        <span class="note-shape" aria-hidden="true"><span class="note-head"></span><span class="note-stem"></span></span>
+        <span class="note-label">{n.title}</span>
+      </a>
+    ))}
+  </section>
 
-  <ul class="cards" id="cards">
-    {
-      niggunim.map((n) => (
-        <li
-          class="card"
-          data-search={[n.data.title, n.data.composer, ...n.data.tags].filter(Boolean).join(' ')}
-        >
-          <a href={`${base}/niggunim/${n.id}/`}>
-            <h2>{n.data.title}</h2>
-            {n.data.composer && <p class="meta">{n.data.composer}</p>}
-            <p class="summary">{n.data.summary}</p>
-            {n.data.tags.length > 0 && (
-              <p class="tags">
-                {n.data.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
-              </p>
-            )}
-          </a>
-        </li>
-      ))
+  <section id="chain" class="chain wrap">
+    <h2>{t('chain.title')}</h2>
+    <p class="muted">{t('chain.intro')}</p>
+    <div class="chain-board">
+      <span class="lane-label lane-top">{t('chain.lane.rebbeim')}</span>
+      <span class="lane-label lane-bottom">{t('chain.lane.chassidim')}</span>
+      <span class="lane-divider" aria-hidden="true"></span>
+      <span class="chain-line" aria-hidden="true"></span>
+      {ERAS.map((era, i) => (
+        <span class="era" style={`right:${eraRight(i)}%`}>
+          <span class="era-dot" aria-hidden="true"></span>
+          <span class="era-name">{t(`era.${era}` as MessageKey)}</span>
+          <span class="era-years">{t(`era.${era}.years` as MessageKey)}</span>
+        </span>
+      ))}
+      {chainCards.map((c) => (
+        <a class={`chain-card ${c.lane}`} href={c.href} style={`right:calc(${c.right}% + ${c.shift}px);--c:${c.color}`}>
+          <span class="chain-card-title">{c.title}</span>
+          <span class="chain-card-origin">{c.origin}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="quick" class="quick">
+    <div class="wrap">
+      <div class="quick-head">
+        <h2>{t('quick.title')}</h2>
+        <span class="muted">{t('quick.hint')}</span>
+      </div>
+      <div class="quick-body">
+        <ol class="playlist">
+          {songs.map((s, i) => (
+            <li class="track" data-index={i} style={`--c:${s.color};--on:${s.onColor}`}>
+              <button type="button" class="play" aria-label={`${t('quick.play')} ${s.title}`} disabled={s.videos.length === 0}>▶</button>
+              <span class="track-text">
+                <span class="track-title">{s.title}</span>
+                <span class="track-perf">{s.videos[0]?.title ?? ''}</span>
+              </span>
+              <span class="track-mood">{s.mood}</span>
+              <a class="track-link" href={s.href}>{t('quick.toPage')}</a>
+            </li>
+          ))}
+        </ol>
+        <aside class="player" aria-live="polite">
+          <div class="player-frame">
+            <iframe
+              id="player-iframe"
+              title={t('quick.title')}
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              hidden></iframe>
+            <span id="player-empty">{t('quick.choose')}</span>
+          </div>
+          <span id="player-title" class="player-title"></span>
+          <span id="player-perf" class="player-perf"></span>
+          <div id="player-versions" class="player-versions"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline type="application/json" id="songs-data" set:html={JSON.stringify(songs.map((s) => ({ title: s.title, color: s.color, onColor: s.onColor, videos: s.videos })))}></script>
+  <script is:inline define:vars={{ versionLabel: t('quick.performance') }}>
+    // Quick listening: plays a niggun in the side player without leaving the page.
+    const songs = JSON.parse(document.getElementById('songs-data').textContent);
+    const iframe = document.getElementById('player-iframe');
+    const empty = document.getElementById('player-empty');
+    const titleEl = document.getElementById('player-title');
+    const perfEl = document.getElementById('player-perf');
+    const versionsEl = document.getElementById('player-versions');
+    const tracks = Array.from(document.querySelectorAll('.track'));
+
+    function play(index, version) {
+      const song = songs[index];
+      const video = song.videos[version];
+      if (!video) return;
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1';
+      iframe.hidden = false;
+      empty.hidden = true;
+      titleEl.textContent = song.title;
+      perfEl.textContent = video.title;
+      versionsEl.replaceChildren(
+        ...song.videos.map((v, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'version' + (i === version ? ' active' : '');
+          b.style.setProperty('--c', song.color);
+          b.style.setProperty('--on', song.onColor);
+          b.textContent = versionLabel + ' ' + (i + 1);
+          b.addEventListener('click', () => play(index, i));
+          return b;
+        }),
+      );
+      tracks.forEach((el, i) => el.classList.toggle('playing', i === index));
     }
-  </ul>
-  <p id="empty" class="empty" hidden>{t('list.empty')}</p>
 
-  <script>
-    // Client-side filter: hides cards whose text does not contain the query.
-    const input = document.getElementById('q') as HTMLInputElement;
-    const cards = Array.from(document.querySelectorAll<HTMLLIElement>('#cards .card'));
-    const count = document.getElementById('count')!;
-    const empty = document.getElementById('empty')!;
-    // Strip Hebrew vowel points and quote marks so spelling variants still match.
-    const norm = (s: string) => s.normalize('NFKD').replace(/[\u0591-\u05C7\u05F3\u05F4'"`]/g, '').toLowerCase();
-    input.addEventListener('input', () => {
-      const q = norm(input.value.trim());
-      let shown = 0;
-      for (const card of cards) {
-        const match = !q || norm(card.dataset.search ?? '').includes(q);
-        card.hidden = !match;
-        if (match) shown++;
-      }
-      count.textContent = String(shown);
-      empty.hidden = shown > 0;
+    tracks.forEach((el) => {
+      el.querySelector('.play').addEventListener('click', () => play(Number(el.dataset.index), 0));
     });
   </script>
 </Base>
