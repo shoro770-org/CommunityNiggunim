@@ -19,3 +19,11 @@ Area: process
 Decision: The git, PR and documentation rules of the owner's earlier project (cflow) apply here, adapted: English only, PR owner brief, critical topics (AUTH, HARNESS), sensitive-data and secret checks, git fixes for cloud sessions, GitHub workflow recommendations.
 Owner's answer: asked to copy every relevant guideline from cflow (2026-12-20).
 Rationale / consequences: cflow's role guides (coordinator, architect, QA, UX, builder) and finance-specific rules were not copied; they can be added when the project needs them.
+
+## D-003 Niggun content lives in the repository for M1
+Status: draft
+Date: 2026-12-20
+Area: content
+Decision: Until communities need self-service accounts, niggun content and community settings are files under `content/`, edited through Pages CMS. `content/**` is an exempt path of the English-only check.
+Owner's answer: approved the static-site plan with content as files in chat (2026-12-20); the exempt path awaits the owner's confirmation.
+Rationale / consequences: Supersedes the note in `guidelines/english-only.md` that niggun content lives only in a database. Details: ADR 0001.

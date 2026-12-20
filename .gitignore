@@ -44,3 +44,6 @@ build/
 __pycache__/
 .venv/
 .cache/
+
+# Astro
+.astro/

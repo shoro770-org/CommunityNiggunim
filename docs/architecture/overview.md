@@ -1,0 +1,27 @@
+# Architecture overview
+Status: draft
+Date: 2026-12-20
+Owner: architect
+
+The current shape of the site (M1: one community, static site).
+
+## Parts
+
+| Part | Where | What it does |
+|------|-------|--------------|
+| Static site | `src/` (Astro) | Builds plain HTML pages: the niggun list with search, one page per niggun, an about page. Right-to-left Hebrew UI. |
+| UI texts | `src/locales/he.json` | Hebrew UI strings with English keys, read through `t()` in `src/i18n.ts`. |
+| Content | `content/niggunim/*.md`, `content/community.json` | One Markdown file per niggun (front matter + story), plus community settings. Schema: `src/content.config.ts`. |
+| Editing UI | `.pages.yml` (Pages CMS) | Admins sign in with GitHub at app.pagescms.org and edit content through forms; each save is a commit. |
+| Hosting | `.github/workflows/deploy.yml` | Every push to `main` builds the site and publishes it to GitHub Pages (free, public repository). |
+
+## Niggun fields
+
+`title`, `pageAddress` (English URL name, equals the file name), `summary`, `composer`, `seferHaniggunim`, `learnedOn` (optional), `performances` (title + YouTube link, embedded with youtube-nocookie), `chabadpedia`, `lyrics`, `lyricsSource`, `tags`, `sheetMusic`, `sources` (title + link), `draft`, and the Markdown body (story and background).
+
+## Path to many communities
+
+Not built yet. The intended step: one folder per community under `content/communities/<community>/` with its own `community.json`, pages under `/<community>/...`, and a portal page that lists featured niggunim across communities. If communities need self-service sign-up and private data, this moves to a hosted database; see ADR 0001, "Consequences".
+
+## Changelog
+- 2026-12-20: First version (M1 static site).

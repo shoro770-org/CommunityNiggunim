@@ -1,0 +1,123 @@
+# Pages CMS configuration (https://pagescms.org): the editing interface for site admins.
+# Admins sign in at https://app.pagescms.org with their GitHub account and edit the files below.
+# Every save is a commit to the repository; the site redeploys automatically.
+# Field names must match the schema in src/content.config.ts.
+
+media:
+  input: public/media
+  output: /CommunityNiggunim/media
+
+content:
+  - name: niggunim
+    label: Niggunim
+    type: collection
+    path: content/niggunim
+    filename: '{fields.pageAddress}.md'
+    view:
+      fields: [title, composer, learnedOn]
+      primary: title
+      sort: [title]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Name of the niggun
+        type: string
+        required: true
+      - name: pageAddress
+        label: Page address (English letters)
+        description: 'Short English name for the page URL, for example `shamil` or `bnei-heichala`. Set once; do not change later.'
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 'Lowercase English letters, digits and hyphens only'
+      - name: summary
+        label: Short summary (shown on the list page)
+        type: text
+        required: true
+      - name: composer
+        label: Composer
+        type: string
+      - name: seferHaniggunim
+        label: Number in Sefer HaNiggunim
+        type: number
+      - name: learnedOn
+        label: Date the community learned it (optional)
+        type: date
+      - name: performances
+        label: Performances on YouTube
+        description: 'Paste a regular YouTube link (watch, youtu.be or shorts).'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Performer / description
+            type: string
+            required: true
+          - name: youtube
+            label: YouTube link
+            type: string
+            required: true
+      - name: chabadpedia
+        label: Chabadpedia link
+        type: string
+      - name: lyrics
+        label: Lyrics (one line per row)
+        type: text
+      - name: lyricsSource
+        label: Source of the lyrics
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: sheetMusic
+        label: Sheet music link
+        type: string
+      - name: sources
+        label: Further reading
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: url
+            label: Link
+            type: string
+            required: true
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: false
+      - name: body
+        label: About the niggun (story, background)
+        type: rich-text
+
+  - name: community
+    label: Community settings
+    type: file
+    path: content/community.json
+    fields:
+      - name: main
+        label: Community
+        type: object
+        fields:
+          - name: name
+            label: Site name
+            type: string
+            required: true
+          - name: tagline
+            label: Headline on the home page
+            type: string
+            required: true
+          - name: intro
+            label: Intro text
+            type: text
+            required: true
