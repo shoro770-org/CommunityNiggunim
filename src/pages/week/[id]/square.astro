@@ -1,0 +1,12 @@
+---
+// Share image as HTML, built only when WEEKLY_CARDS=1 (by tools/weekly/make-weekly.mjs), never deployed.
+import WeeklyCard from '../../../components/WeeklyCard.astro';
+import { getWeeklyNiggunim } from '../../../weekly';
+
+export async function getStaticPaths() {
+  if (process.env.WEEKLY_CARDS !== '1') return [];
+  return (await getWeeklyNiggunim()).map((n) => ({ params: { id: n.id }, props: { niggun: n } }));
+}
+const { niggun } = Astro.props;
+---
+<WeeklyCard niggun={niggun} format="square" />

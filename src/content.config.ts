@@ -62,6 +62,19 @@ const niggunim = defineCollection({
     // A short mood word shown in the quick-listening list.
     mood: z.string().optional(),
     sources: z.array(link).default([]),
+    // Set when the niggun is (or was) the "niggun of the week". The one with the latest date is
+    // the current one: it is featured on the home page and gets a landing page at /week/<id>/.
+    // Process: docs/processes/weekly-niggun.md.
+    weekly: z
+      .object({
+        // The date the week starts (or the day the message goes out).
+        date: z.coerce.date(),
+        // Optional label for the week, for example the weekly Torah portion.
+        weekLabel: z.string().optional(),
+        // Optional personal opening line, used in the WhatsApp message and on the landing page.
+        intro: z.string().optional(),
+      })
+      .optional(),
     draft: z.boolean().default(false),
   }),
 });

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { t, type MessageKey } from '../i18n';
 import { youtubeId } from '../youtube';
 import { ERAS } from '../content.config';
+import { getCurrentWeekly, weekLabel, landingPath } from '../weekly';
 const PALETTE = ['#c9402b', '#f2a516', '#2f7d6d', '#4057c9', '#9b3fa8', '#d9617a'];
 // Dark text on light note colors, white text on the others.
 const LIGHT = new Set(['#f2a516']);
@@ -59,6 +60,11 @@ const columns = ERAS.map((era) => ({
 const sayings = (await getCollection('sayings')).map((e) => e.data).sort((a, b) => a.order - b.order);
 const heroSaying = sayings.find((x) => x.hero) ?? sayings[0];
 const otherSayings = sayings.filter((x) => x !== heroSaying);
+
+// The niggun of the week, featured under the headline (docs/processes/weekly-niggun.md).
+const weekly = await getCurrentWeekly();
+const weeklyIndex = weekly ? songs.findIndex((s) => s.id === weekly.id) : -1;
+const weeklySong = weeklyIndex >= 0 ? songs[weeklyIndex] : undefined;
 ---
 <Base theme="teal">
   <section class="hero wrap">
@@ -71,6 +77,23 @@ const otherSayings = sayings.filter((x) => x !== heroSaying);
     )}
     <p class="hint">{t('hero.hint')}</p>
   </section>
+
+  {weekly && weeklySong && (
+    <section class="wk-feature wrap" aria-labelledby="weekly-title" style={`--c:${weeklySong.color};--on:${weeklySong.onColor}`}>
+      <span class="wk-feature-note" aria-hidden="true">♪</span>
+      <div class="wk-feature-text">
+        <span class="wk-feature-kicker">{t('weekly.kicker')} · {weekLabel(weekly)}</span>
+        <h2 id="weekly-title"><a href={landingPath(weekly.id)}>{weekly.data.title}</a></h2>
+        <p>{weekly.data.weekly.intro ?? weekly.data.summary}</p>
+      </div>
+      <div class="wk-feature-actions">
+        {weeklySong.videos.length > 0 && (
+          <button type="button" class="wk-btn primary" data-play-index={weeklyIndex}>{t('weekly.home.listen')}</button>
+        )}
+        <a class="wk-btn" href={landingPath(weekly.id)}>{t('weekly.home.toPage')}</a>
+      </div>
+    </section>
+  )}
 
   <section class="staff" aria-label={t('nav.home')}>
     <div class="staff-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -234,6 +257,14 @@ const otherSayings = sayings.filter((x) => x !== heroSaying);
       );
       tracks.forEach((el, i) => el.classList.toggle('playing', i === index));
     }
+
+    // The "listen now" button of the niggun of the week plays it in the quick-listening player.
+    document.querySelectorAll('[data-play-index]').forEach((b) => {
+      b.addEventListener('click', () => {
+        play(Number(b.dataset.playIndex), 0);
+        document.getElementById('quick').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
 
     // A click anywhere on a row picks that niggun, except on the link to its page.
     tracks.forEach((el) => {

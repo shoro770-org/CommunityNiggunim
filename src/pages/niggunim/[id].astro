@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { t, type MessageKey } from '../../i18n';
 import { youtubeId } from '../../youtube';
+import { landingPath, hebrewDate } from '../../weekly';
 
 export async function getStaticPaths() {
   const niggunim = await getCollection('niggunim', ({ data }) => !data.draft);
@@ -23,6 +24,9 @@ const learnedOn = data.learnedOn
 <Base title={data.title} description={data.summary}>
   <article class="niggun wrap" style={data.color ? `--c:${data.color}` : undefined}>
     <a class="back" href={`${base}/`}>→ {t('niggun.back')}</a>
+    {data.weekly && (
+      <a class="wk-badge" href={landingPath(niggun.id)}>♪ {t('weekly.badge')} · {data.weekly.weekLabel ?? hebrewDate(data.weekly.date)}</a>
+    )}
     <h1>{data.title}</h1>
     <p class="lead">{data.summary}</p>
 

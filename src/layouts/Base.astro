@@ -8,11 +8,15 @@ interface Props {
   description?: string;
   // "teal" for the home page, "cream" for reading pages.
   theme?: 'teal' | 'cream';
+  // Absolute URL of the link-preview image (WhatsApp, social networks).
+  image?: string;
+  // Absolute URL of this page, for the link preview.
+  canonical?: string;
 }
 
 const community = await getEntry('community', 'main');
 const siteName = community?.data.name ?? t('site.title');
-const { title, description = community?.data.tagline, theme = 'cream' } = Astro.props;
+const { title, description = community?.data.tagline, theme = 'cream', image, canonical } = Astro.props;
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -25,6 +29,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     {description && <meta name="description" content={description} />}
     <meta property="og:title" content={pageTitle} />
     {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="he_IL" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,6 +53,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="brand-mark" aria-hidden="true">♪</span>
         </a>
         <nav>
+          <a href={`${base}/week/`}>{t('nav.weekly')}</a>
           <a href={`${base}/#quick`}>{t('nav.quickPlay')}</a>
           <a href={`${base}/#chain`}>{t('nav.chain')}</a>
           <a href={`${base}/about/`}>{t('nav.about')}</a>

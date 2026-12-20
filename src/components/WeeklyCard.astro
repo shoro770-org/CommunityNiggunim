@@ -1,0 +1,80 @@
+---
+// The share image of a niggun of the week, as HTML. tools/weekly/make-weekly.mjs takes a screenshot
+// of it: "square" (1080x1080) is sent in WhatsApp with the message, "og" (1200x630) is the link preview.
+import { getEntry } from 'astro:content';
+import { t } from '../i18n';
+import { weekLabel, type WeeklyNiggun } from '../weekly';
+
+interface Props {
+  niggun: WeeklyNiggun;
+  format: 'square' | 'og';
+}
+const { niggun, format } = Astro.props;
+const { data } = niggun;
+const community = await getEntry('community', 'main');
+const color = data.color ?? '#c9402b';
+const size = format === 'square' ? { w: 1080, h: 1080 } : { w: 1200, h: 630 };
+// Long names get a smaller font so they stay on one or two lines.
+const len = data.title.length;
+const titleSize = format === 'square' ? (len <= 8 ? 190 : len <= 14 ? 160 : 136) : len <= 8 ? 120 : len <= 14 ? 100 : 86;
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Rubik:wght@400;500;700&family=Secular+One&display=block"
+      rel="stylesheet"
+    />
+    <style is:inline set:html={`
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      .card {
+        width: ${size.w}px; height: ${size.h}px; position: relative; overflow: hidden;
+        background: radial-gradient(circle at 15% 85%, color-mix(in srgb, ${color} 55%, transparent) 0, transparent 55%),
+                    linear-gradient(160deg, #0f3d3e 0%, #0b3031 60%, #082526 100%);
+        color: #f6ecd9; font-family: 'Rubik', sans-serif;
+        padding: ${format === 'square' ? '90px 90px 80px' : '56px 70px'};
+        display: flex; flex-direction: column;
+      }
+      .staff { position: absolute; inset-inline: 0; top: ${format === 'square' ? 700 : 300}px; display: flex; flex-direction: column; gap: ${format === 'square' ? 34 : 24}px; opacity: 0.22; }
+      .staff span { height: 3px; background: #f6ecd9; }
+      .note { position: absolute; left: ${format === 'square' ? 200 : 170}px; top: ${format === 'square' ? 560 : 170}px; display: flex; align-items: flex-end; }
+      .head { width: ${format === 'square' ? 150 : 110}px; height: ${format === 'square' ? 106 : 78}px; border-radius: 50%; background: ${color}; transform: rotate(-20deg); box-shadow: 0 18px 40px rgb(0 0 0 / 0.35); }
+      .stem { width: 12px; height: ${format === 'square' ? 290 : 210}px; background: ${color}; margin-bottom: 50px; margin-right: -14px; }
+      .top { display: flex; align-items: center; gap: 22px; position: relative; }
+      .pill { background: #e9b949; color: #0f3d3e; font-family: 'Secular One', sans-serif; font-size: ${format === 'square' ? 46 : 36}px; padding: 6px 30px 10px; border-radius: 999px; }
+      .week { font-size: ${format === 'square' ? 34 : 28}px; color: #b9d0cb; }
+      .main { position: relative; margin-top: ${format === 'square' ? 120 : 40}px; margin-bottom: auto; max-width: ${format === 'square' ? 800 : 860}px; }
+      h1 { font-family: 'Secular One', sans-serif; font-weight: 400; font-size: ${titleSize}px; line-height: 1.02; margin: 0; text-shadow: 0 6px 24px rgb(0 0 0 / 0.35); }
+      .mood { display: inline-block; margin-top: 26px; border: 2px solid #e9b949; color: #e9b949; border-radius: 999px; padding: 4px 22px 8px; font-size: ${format === 'square' ? 32 : 24}px; }
+      .clef { position: absolute; left: ${format === 'square' ? 40 : 30}px; top: ${format === 'square' ? 360 : 70}px; font-size: ${format === 'square' ? 300 : 220}px; line-height: 1; font-family: serif; color: #f6ecd9; opacity: 0.12; }
+      .origin { font-family: 'Frank Ruhl Libre', serif; font-size: ${format === 'square' ? 42 : 32}px; color: #e9b949; margin: 22px 0 0; line-height: 1.3; }
+      .bottom { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: ${format === 'square' ? 34 : 26}px; }
+      .site { font-family: 'Secular One', sans-serif; }
+      .site b { color: #e9b949; font-weight: 400; }
+      .cta { background: ${color}; color: #fff; padding: 10px 30px 14px; border-radius: 999px; font-weight: 700; }
+    `} />
+  </head>
+  <body>
+    <div class="card" id="card">
+      <div class="staff" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <span class="clef" aria-hidden="true">𝄞</span>
+      <div class="note" aria-hidden="true"><span class="head"></span><span class="stem"></span></div>
+      <div class="top">
+        <span class="pill">{t('weekly.kicker')}</span>
+        <span class="week">{weekLabel(niggun)}</span>
+      </div>
+      <div class="main">
+        <h1>{data.title}</h1>
+        {data.origin && <p class="origin">{data.origin}</p>}
+        {data.mood && <span class="mood">{data.mood}</span>}
+      </div>
+      <div class="bottom">
+        <span class="site"><b>♪</b> {community?.data.name ?? t('site.title')}</span>
+        <span class="cta">{t('weekly.card.cta')}</span>
+      </div>
+    </div>
+  </body>
+</html>

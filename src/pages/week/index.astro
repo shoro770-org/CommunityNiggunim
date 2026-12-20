@@ -1,0 +1,26 @@
+---
+// Archive of all niggunim of the week, newest first.
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n';
+import { getWeeklyNiggunim, weekLabel, landingPath } from '../../weekly';
+
+const weekly = await getWeeklyNiggunim();
+---
+<Base title={t('weekly.archive.title')}>
+  <article class="niggun wrap">
+    <h1>{t('weekly.archive.title')}</h1>
+    <p class="lead">{t('weekly.archive.intro')}</p>
+    {weekly.length === 0 && <p>{t('weekly.archive.empty')}</p>}
+    <ol class="wk-archive">
+      {weekly.map((n, i) => (
+        <li style={`--c:${n.data.color ?? '#c9402b'}`}>
+          <a href={landingPath(n.id)}>
+            <span class="wk-archive-week">{i === 0 ? `${t('weekly.archive.current')} · ` : ''}{weekLabel(n)}</span>
+            <span class="wk-archive-title">{n.data.title}</span>
+            <span class="wk-archive-summary">{n.data.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Base>
