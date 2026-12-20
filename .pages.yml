@@ -141,6 +141,20 @@ content:
             label: Link
             type: string
             required: true
+      - name: weekly
+        label: Niggun of the week (optional)
+        description: 'Fill in when this niggun is the niggun of the week. The one with the latest date is featured on the home page and gets a landing page at /week/<page address>/. Process: docs/processes/weekly-niggun.md.'
+        type: object
+        fields:
+          - name: date
+            label: Week date (the day the message goes out)
+            type: date
+          - name: weekLabel
+            label: Week label (for example the Torah portion); the Hebrew date is used when empty
+            type: string
+          - name: intro
+            label: Personal opening line for the message and the landing page
+            type: text
       - name: draft
         label: Hide from the site (draft)
         type: boolean

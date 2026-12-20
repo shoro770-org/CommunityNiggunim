@@ -47,3 +47,6 @@ __pycache__/
 
 # Astro
 .astro/
+
+# Weekly niggun output (message and image to send; docs/processes/weekly-niggun.md)
+weekly-out/
