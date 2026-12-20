@@ -15,7 +15,6 @@
   "niggun.about": "על הניגון",
   "niggun.chabadpedia": "הערך בחב״דפדיה",
   "niggun.sources": "להרחבה",
-  "niggun.sheetMusic": "תווים",
   "niggun.tags": "תגיות",
   "niggun.back": "חזרה לכל הניגונים",
   "niggun.openOnYoutube": "פתיחה ביוטיוב",
@@ -43,9 +42,8 @@
   "rebbeVideo.rebbe-sings": "הרבי מנגן",
   "rebbeVideo.sung-by-rebbe": "מנגנים אצל הרבי",
   "rebbeVideo.farbrengen": "בהתוועדות אצל הרבי",
-  "niggun.sources.intro": "רוצים להעמיק? כאן מרוכזים המקורות על הניגון: הערך בחב״דפדיה, התווים, ומקורות בספרים.",
+  "niggun.sources.intro": "רוצים להעמיק? כאן מרוכזים המקורות על הניגון: הערך בחב״דפדיה ומקורות בספרים.",
   "niggun.chabadpedia.hint": "הסיפור, ההיסטוריה ומקורות נוספים",
-  "niggun.sheetMusic.hint": "תווים לנגינה, באתר חיצוני",
   "niggun.source.hint": "מקור",
   "niggun.otherPerformances": "ביצועים נוספים"
 }

@@ -16,7 +16,6 @@ origin: "ר׳ הלל מפאריטש, חסיד האמצעי והצמח צדק"
 color: "#9b3fa8"
 mood: "התעוררות"
 tags: ["ר׳ הלל מפאריטש", "ללא מילים", "התעוררות"]
-sheetMusic: "https://www.nigunimbimbom.org/1787"
 sources:
   - title: "כל ניגוני ר׳ הלל מפאריטש בחב״דפדיה"
     url: "https://chabadpedia.co.il/index.php/%D7%A0%D7%99%D7%92%D7%95%D7%A0%D7%99_%D7%A8%27_%D7%94%D7%9C%D7%9C_%D7%9E%D7%A4%D7%90%D7%A8%D7%99%D7%98%D7%A9"

@@ -20,7 +20,6 @@ origin: "הרבי לימד בשמחת תורה תשי״ט"
 color: "#c9402b"
 mood: "געגועים"
 tags: ["ניגוני הרבי", "געגועים", "ללא מילים", "ממקומך"]
-sheetMusic: "https://www.nigunimbimbom.org/2110"
 sources:
   - title: "שיחת ליל שמחת תורה תשי״ט, תורת מנחם חלק כ״ד עמ׳ 133-134"
     url: "http://www.chabadlibrary.org/books/default.aspx?furl=/admur/tm/24/10/133"

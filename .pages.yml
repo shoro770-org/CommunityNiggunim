@@ -128,9 +128,6 @@ content:
         label: Tags
         type: string
         list: true
-      - name: sheetMusic
-        label: Sheet music link
-        type: string
       - name: sources
         label: Further reading
         type: object

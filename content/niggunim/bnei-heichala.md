@@ -32,7 +32,6 @@ origin: "אדמו״ר הזקן, ממסורת ר׳ מיכל מזלוטשוב"
 color: "#2f7d6d"
 mood: "שבת"
 tags: ["עשרת הניגונים", "שבת", "סעודה שלישית", "געגועים"]
-sheetMusic: "https://www.nigunimbimbom.org/1760"
 sources:
   - title: "מידע על הניגון באתר ״קיר הניגונים״"
     url: "https://nichoach.blogspot.com/2021/07/blog-post_14.html"
