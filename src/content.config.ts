@@ -61,7 +61,6 @@ const niggunim = defineCollection({
     color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
     // A short mood word shown in the quick-listening list.
     mood: z.string().optional(),
-    sheetMusic: z.url().optional(),
     sources: z.array(link).default([]),
     draft: z.boolean().default(false),
   }),
