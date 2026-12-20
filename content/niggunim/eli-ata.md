@@ -14,6 +14,11 @@ lyrics: |
   אֵ-לִי אַתָּה וְאוֹדֶךָּ
   אֱלֹקַי אֲרוֹמְמֶךָּ
 lyricsSource: "תהלים קי״ח, כ״ח. נאמר בתפילת ההלל."
+era: "alter-rebbe"
+lane: "rebbeim"
+origin: "מעשרת הניגונים של אדמו״ר הזקן"
+color: "#4057c9"
+mood: "הודיה"
 tags: ["עשרת הניגונים", "פסח", "הלל"]
 sheetMusic: "https://www.nigunimbimbom.org/1753"
 sources:

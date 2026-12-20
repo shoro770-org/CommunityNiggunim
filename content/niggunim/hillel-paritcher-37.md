@@ -10,6 +10,11 @@ performances:
     youtube: "https://www.youtube.com/watch?v=ca6WHiB0SAY"
   - title: "״ניגון לר׳ הלל פאריטשער - לבבי״, מתוך ״סדר ניגונים״"
     youtube: "https://www.youtube.com/watch?v=W3OfmaQSTzo"
+era: "tzemach-tzedek"
+lane: "chassidim"
+origin: "ר׳ הלל מפאריטש, חסיד האמצעי והצמח צדק"
+color: "#9b3fa8"
+mood: "התעוררות"
 tags: ["ר׳ הלל מפאריטש", "ללא מילים", "התעוררות"]
 sheetMusic: "https://www.nigunimbimbom.org/1787"
 sources:

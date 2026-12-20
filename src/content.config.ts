@@ -31,6 +31,18 @@ const niggunim = defineCollection({
     // When the community learned the niggun. Optional on purpose.
     learnedOn: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    // Where the niggun sits on the chain of generations shown on the home page.
+    era: z
+      .enum(['besht', 'alter-rebbe', 'mitteler-rebbe', 'tzemach-tzedek', 'rashab-rayatz', 'rebbe'])
+      .optional(),
+    // "rebbeim": composed or taught by the Rebbeim; "chassidim": a niggun of chassidim.
+    lane: z.enum(['rebbeim', 'chassidim']).default('rebbeim'),
+    // One short line on where the niggun comes from (shown on the chain).
+    origin: z.string().optional(),
+    // Note color on the home page; a palette color is used when missing.
+    color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+    // A short mood word shown in the quick-listening list.
+    mood: z.string().optional(),
     sheetMusic: z.url().optional(),
     sources: z.array(link).default([]),
     draft: z.boolean().default(false),

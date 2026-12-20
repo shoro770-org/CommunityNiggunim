@@ -72,6 +72,37 @@ content:
       - name: lyricsSource
         label: Source of the lyrics
         type: string
+      - name: era
+        label: Generation on the chain
+        type: select
+        options:
+          values:
+            - { value: besht, label: Baal Shem Tov }
+            - { value: alter-rebbe, label: Alter Rebbe }
+            - { value: mitteler-rebbe, label: Mitteler Rebbe }
+            - { value: tzemach-tzedek, label: Tzemach Tzedek }
+            - { value: rashab-rayatz, label: Rashab and Rayatz }
+            - { value: rebbe, label: The Rebbe }
+      - name: lane
+        label: Lane on the chain
+        type: select
+        default: rebbeim
+        options:
+          values:
+            - { value: rebbeim, label: Niggun of the Rebbeim }
+            - { value: chassidim, label: Niggun of chassidim }
+      - name: origin
+        label: Origin, one short line (shown on the chain)
+        type: string
+      - name: mood
+        label: Mood word (shown in quick listening)
+        type: string
+      - name: color
+        label: Note color (hex, for example #c9402b)
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'A hex color such as #c9402b'
       - name: tags
         label: Tags
         type: string

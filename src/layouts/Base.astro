@@ -6,11 +6,13 @@ import { t } from '../i18n';
 interface Props {
   title?: string;
   description?: string;
+  // "teal" for the home page, "cream" for reading pages.
+  theme?: 'teal' | 'cream';
 }
 
 const community = await getEntry('community', 'main');
 const siteName = community?.data.name ?? t('site.title');
-const { title, description = community?.data.tagline } = Astro.props;
+const { title, description = community?.data.tagline, theme = 'cream' } = Astro.props;
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -27,24 +29,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Rubik:wght@400;500;700&family=Secular+One&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class={`theme-${theme}`}>
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href={`${base}/`}>
-          <span class="brand-mark" aria-hidden="true">♪</span>
           <span>{siteName}</span>
+          <span class="brand-mark" aria-hidden="true">♪</span>
         </a>
         <nav>
-          <a href={`${base}/`}>{t('nav.home')}</a>
+          <a href={`${base}/#quick`}>{t('nav.quickPlay')}</a>
+          <a href={`${base}/#chain`}>{t('nav.chain')}</a>
           <a href={`${base}/about/`}>{t('nav.about')}</a>
         </nav>
       </div>
     </header>
-    <main class="wrap">
+    <main>
       <slot />
     </main>
     <footer class="site-footer">
