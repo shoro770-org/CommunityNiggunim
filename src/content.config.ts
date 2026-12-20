@@ -2,6 +2,18 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// The generations on the chain, in order. Each one has an entry in content/rebbeim.json.
+export const ERAS = [
+  'besht',
+  'alter-rebbe',
+  'mitteler-rebbe',
+  'tzemach-tzedek',
+  'maharash',
+  'rashab',
+  'rayatz',
+  'rebbe',
+] as const;
+
 // A link with a visible label (sources, further reading).
 const link = z.object({
   title: z.string(),
@@ -26,15 +38,21 @@ const niggunim = defineCollection({
     performances: z
       .array(z.object({ title: z.string(), youtube: z.url() }))
       .default([]),
+    // A video of the niggun sung by the Rebbe or at his farbrengen, shown highlighted above the others.
+    rebbeVideo: z
+      .object({
+        label: z.enum(['rebbe-sings', 'sung-by-rebbe', 'farbrengen']),
+        title: z.string(),
+        youtube: z.url(),
+      })
+      .optional(),
     lyrics: z.string().optional(),
     lyricsSource: z.string().optional(),
     // When the community learned the niggun. Optional on purpose.
     learnedOn: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     // Where the niggun sits on the chain of generations shown on the home page.
-    era: z
-      .enum(['besht', 'alter-rebbe', 'mitteler-rebbe', 'tzemach-tzedek', 'rashab-rayatz', 'rebbe'])
-      .optional(),
+    era: z.enum(ERAS).optional(),
     // "rebbeim": composed or taught by the Rebbeim; "chassidim": a niggun of chassidim.
     lane: z.enum(['rebbeim', 'chassidim']).default('rebbeim'),
     // One short line on where the niggun comes from (shown on the chain).
@@ -59,4 +77,35 @@ const community = defineCollection({
   }),
 });
 
-export const collections = { niggunim, community };
+// Short chassidic sayings about niggunim, with their source. The one marked "hero" is the home page headline.
+const sayings = defineCollection({
+  loader: file('./content/sayings.json'),
+  schema: z.object({
+    order: z.number().int(),
+    hero: z.boolean().default(false),
+    text: z.string(),
+    source: z.string(),
+  }),
+});
+
+// The Rebbeim on the chain: names, dates and a picture (or a book title page when there is no photo).
+const rebbeim = defineCollection({
+  loader: file('./content/rebbeim.json'),
+  schema: z.object({
+    order: z.number().int(),
+    name: z.string(),
+    fullName: z.string(),
+    // Hebrew date of birth and of passing (day, month and year), plus the civil years only.
+    born: z.string(),
+    bornYear: z.number().int(),
+    passed: z.string().optional(),
+    passedYear: z.number().int().optional(),
+    image: z.union([z.url(), z.literal('')]).default(''),
+    imageKind: z.enum(['portrait', 'title-page']).default('portrait'),
+    imageCaption: z.string().default(''),
+    imageSource: z.union([z.url(), z.literal('')]).default(''),
+    imageCredit: z.string().default(''),
+  }),
+});
+
+export const collections = { niggunim, community, sayings, rebbeim };

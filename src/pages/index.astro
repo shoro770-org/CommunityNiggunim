@@ -3,8 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { t, type MessageKey } from '../i18n';
 import { youtubeId } from '../youtube';
-
-const ERAS = ['besht', 'alter-rebbe', 'mitteler-rebbe', 'tzemach-tzedek', 'rashab-rayatz', 'rebbe'] as const;
+import { ERAS } from '../content.config';
 const PALETTE = ['#c9402b', '#f2a516', '#2f7d6d', '#4057c9', '#9b3fa8', '#d9617a'];
 // Dark text on light note colors, white text on the others.
 const LIGHT = new Set(['#f2a516']);
@@ -19,9 +18,12 @@ const niggunim = (await getCollection('niggunim', ({ data }) => !data.draft)).so
 
 const songs = niggunim.map((n, i) => {
   const color = n.data.color ?? PALETTE[i % PALETTE.length];
-  const videos = n.data.performances
-    .map((p) => ({ id: youtubeId(p.youtube), title: p.title }))
-    .filter((v) => v.id);
+  // The video from the Rebbe's farbrengen (when there is one) comes first.
+  const rv = n.data.rebbeVideo;
+  const videos = [
+    ...(rv ? [{ id: youtubeId(rv.youtube), title: rv.title, label: t(`rebbeVideo.${rv.label}` as MessageKey) }] : []),
+    ...n.data.performances.map((p) => ({ id: youtubeId(p.youtube), title: p.title, label: '' })),
+  ].filter((v) => v.id);
   return {
     id: n.id,
     href: `${base}/niggunim/${n.id}/`,
@@ -44,24 +46,29 @@ const staffNotes = songs.map((s, i) => ({
   top: STAFF_Y[i % STAFF_Y.length],
 }));
 
-// Chain: one column per era; niggunim sharing an era and lane sit side by side.
-const eraRight = (i: number) => 6 + i * 17.6;
-const chainCards = songs
-  .filter((s) => s.era)
-  .map((s) => {
-    const eraIndex = ERAS.indexOf(s.era!);
-    const siblings = songs.filter((o) => o.era === s.era && o.lane === s.lane);
-    const pos = siblings.indexOf(s);
-    // Cards are 190px wide; side-by-side siblings are spaced 205px apart.
-    const shift = (pos - (siblings.length - 1) / 2) * 205;
-    return { ...s, right: eraRight(eraIndex), shift };
-  });
+// Chain: one column per generation, with that Rebbe in the middle,
+// niggunim of the Rebbeim above and niggunim of chassidim below.
+const rebbeim = new Map((await getCollection('rebbeim')).map((r) => [r.id, r.data]));
+const columns = ERAS.map((era) => ({
+  era,
+  rebbe: rebbeim.get(era),
+  top: songs.filter((s) => s.era === era && s.lane === 'rebbeim'),
+  bottom: songs.filter((s) => s.era === era && s.lane === 'chassidim'),
+}));
+
+const sayings = (await getCollection('sayings')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const heroSaying = sayings.find((x) => x.hero) ?? sayings[0];
+const otherSayings = sayings.filter((x) => x !== heroSaying);
 ---
 <Base theme="teal">
   <section class="hero wrap">
     <span class="kicker">{t('hero.kicker')}</span>
-    <h1>{t('hero.quote')}</h1>
-    <p class="attribution">{t('hero.attribution')}</p>
+    {heroSaying && (
+      <>
+        <h1 class="quoted">{heroSaying.text}</h1>
+        <p class="attribution">{heroSaying.source}</p>
+      </>
+    )}
     <p class="hint">{t('hero.hint')}</p>
   </section>
 
@@ -79,26 +86,77 @@ const chainCards = songs
   <section id="chain" class="chain wrap">
     <h2>{t('chain.title')}</h2>
     <p class="muted">{t('chain.intro')}</p>
-    <div class="chain-board">
-      <span class="lane-label lane-top">{t('chain.lane.rebbeim')}</span>
-      <span class="lane-label lane-bottom">{t('chain.lane.chassidim')}</span>
-      <span class="lane-divider" aria-hidden="true"></span>
-      <span class="chain-line" aria-hidden="true"></span>
-      {ERAS.map((era, i) => (
-        <span class="era" style={`right:${eraRight(i)}%`}>
-          <span class="era-dot" aria-hidden="true"></span>
-          <span class="era-name">{t(`era.${era}` as MessageKey)}</span>
-          <span class="era-years">{t(`era.${era}.years` as MessageKey)}</span>
-        </span>
-      ))}
-      {chainCards.map((c) => (
-        <a class={`chain-card ${c.lane}`} href={c.href} style={`right:calc(${c.right}% + ${c.shift}px);--c:${c.color}`}>
-          <span class="chain-card-title">{c.title}</span>
-          <span class="chain-card-origin">{c.origin}</span>
-        </a>
-      ))}
+    <div class="chain-scroll">
+      <div class="chain-board" style={`--cols:${columns.length}`}>
+        <span class="lane-label lane-top">{t('chain.lane.rebbeim')}</span>
+        <span class="lane-label lane-mid" aria-hidden="true"></span>
+        <span class="lane-label lane-bottom">{t('chain.lane.chassidim')}</span>
+        <span class="chain-line" aria-hidden="true"></span>
+        {columns.map((col, i) => (
+          <div class={`era-col${col.top.length ? ' has-top' : ''}${col.bottom.length ? ' has-bottom' : ''}`} style={`grid-column:${i + 2}`}>
+            <div class="era-top">
+              {col.top.map((c) => (
+                <a class="chain-card rebbeim" href={c.href} style={`--c:${c.color}`}>
+                  <span class="chain-card-title">{c.title}</span>
+                  <span class="chain-card-origin">{c.origin}</span>
+                </a>
+              ))}
+            </div>
+            {col.rebbe && (
+              <figure class="rebbe">
+                <span class={`rebbe-pic ${col.rebbe.imageKind}`}>
+                  {col.rebbe.image ? (
+                    <img src={col.rebbe.image} alt={col.rebbe.imageCaption || col.rebbe.fullName} title={col.rebbe.imageCaption || undefined} loading="lazy" />
+                  ) : (
+                    <span class="rebbe-initial" aria-hidden="true">♪</span>
+                  )}
+                </span>
+                <figcaption>
+                  <span class="rebbe-name">{col.rebbe.name}</span>
+                  <span class="rebbe-full">{col.rebbe.fullName}</span>
+                  <span class="rebbe-date">{t('rebbe.born')}: {col.rebbe.born} <span dir="ltr">({col.rebbe.bornYear})</span></span>
+                  {col.rebbe.passed && (
+                    <span class="rebbe-date">{t('rebbe.passed')}: {col.rebbe.passed} {col.rebbe.passedYear && <span dir="ltr">({col.rebbe.passedYear})</span>}</span>
+                  )}
+                  {col.rebbe.imageSource && (
+                    <a
+                      class="rebbe-credit"
+                      href={col.rebbe.imageSource}
+                      target="_blank"
+                      rel="noopener"
+                      title={[col.rebbe.imageCaption, col.rebbe.imageCredit].filter(Boolean).join(' · ')}
+                    >{t('rebbe.imageCredit')}</a>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+            <div class="era-bottom">
+              {col.bottom.map((c) => (
+                <a class="chain-card chassidim" href={c.href} style={`--c:${c.color}`}>
+                  <span class="chain-card-title">{c.title}</span>
+                  <span class="chain-card-origin">{c.origin}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
+
+  {otherSayings.length > 0 && (
+    <section class="sayings wrap" aria-labelledby="sayings-title">
+      <h2 id="sayings-title">{t('sayings.title')}</h2>
+      <div class="sayings-grid">
+        {otherSayings.map((x) => (
+          <blockquote class="saying">
+            <p class="quoted">{x.text}</p>
+            <footer>{x.source}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section id="quick" class="quick">
     <div class="wrap">
@@ -109,7 +167,7 @@ const chainCards = songs
       <div class="quick-body">
         <ol class="playlist">
           {songs.map((s, i) => (
-            <li class="track" data-index={i} style={`--c:${s.color};--on:${s.onColor}`}>
+            <li class="track" data-index={i} data-playable={s.videos.length > 0 ? 'true' : undefined} style={`--c:${s.color};--on:${s.onColor}`}>
               <button type="button" class="play" aria-label={`${t('quick.play')} ${s.title}`} disabled={s.videos.length === 0}>▶</button>
               <span class="track-text">
                 <span class="track-title">{s.title}</span>
@@ -166,7 +224,10 @@ const chainCards = songs
           b.className = 'version' + (i === version ? ' active' : '');
           b.style.setProperty('--c', song.color);
           b.style.setProperty('--on', song.onColor);
-          b.textContent = versionLabel + ' ' + (i + 1);
+          // The farbrengen video keeps its own label; the others are numbered.
+          const offset = song.videos[0] && song.videos[0].label ? 1 : 0;
+          b.textContent = v.label || versionLabel + ' ' + (i + 1 - offset);
+          if (v.label) b.classList.add('rebbe-version');
           b.addEventListener('click', () => play(index, i));
           return b;
         }),
@@ -174,8 +235,13 @@ const chainCards = songs
       tracks.forEach((el, i) => el.classList.toggle('playing', i === index));
     }
 
+    // A click anywhere on a row picks that niggun, except on the link to its page.
     tracks.forEach((el) => {
-      el.querySelector('.play').addEventListener('click', () => play(Number(el.dataset.index), 0));
+      if (!el.dataset.playable) return;
+      el.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        play(Number(el.dataset.index), 0);
+      });
     });
   </script>
 </Base>

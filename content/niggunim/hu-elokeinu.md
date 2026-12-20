@@ -5,27 +5,28 @@ composer: "מהחזן ר׳ יחיאל הלפרין בליובאוויטש; הר�
 summary: "ניגון עליז על מילות הקדושה של מוסף, מלא תקווה וביטחון בגאולה. הניגון האחרון שלימד הרבי, בשמחת תורה תשכ״ד."
 seferHaniggunim: 222
 chabadpedia: "https://chabadpedia.co.il/index.php/%D7%94%D7%95%D7%90_%D7%90%D7%9C%D7%95%D7%A7%D7%99%D7%A0%D7%95"
+rebbeVideo:
+  label: "farbrengen"
+  title: "שרים ״הוא אלוקינו״ בהתוועדות עם הרבי"
+  youtube: "https://www.youtube.com/watch?v=x7KdnAFEHrU"
 performances:
-  - title: "הניגון בהתוועדות עם הרבי"
-    youtube: "https://www.youtube.com/watch?v=x7KdnAFEHrU"
   - title: "יצחק מאיר"
     youtube: "https://www.youtube.com/watch?v=tFsU-ruZcQ4"
+  - title: "ניגוני חב״ד, פרויקט ״משפחה שמחה״"
+    youtube: "https://www.youtube.com/watch?v=-3ttc21MBz8"
 lyrics: |
   הוּא אֱלֹקֵינוּ, הוּא אָבִינוּ, הוּא מַלְכֵּנוּ, הוּא מוֹשִׁיעֵנוּ,
   הוּא יוֹשִׁיעֵנוּ וְיִגְאָלֵנוּ שֵׁנִית בְּקָרוֹב,
   וְיַשְׁמִיעֵנוּ בְּרַחֲמָיו לְעֵינֵי כָּל חַי לֵאמֹר:
   הֵן גָּאַלְתִּי אֶתְכֶם אַחֲרִית כִּבְרֵאשִׁית, לִהְיוֹת לָכֶם לֵאלֹקִים.
 lyricsSource: "מתוך הקדושה (״כתר״) בתפילת מוסף של שבת ויום טוב."
-era: "rashab-rayatz"
+era: "rashab"
 lane: "chassidim"
 origin: "החזן ר׳ יחיאל שר לפני הרש״ב. הרבי לימד בתשכ״ד"
 color: "#f2a516"
 mood: "שמחה"
 tags: ["ניגוני הרבי", "שבת", "יום טוב", "תפילה", "שמחה"]
 sheetMusic: "https://www.nigunimbimbom.org/2034"
-sources:
-  - title: "האזנה לניגון באתר חב״ד.אורג (ניח״ח 5)"
-    url: "https://www.chabad.org/multimedia/music_cdo/aid/140731/jewish/Hu-Elokeinu.htm"
 ---
 
 את הניגון הזה היה שר בליובאוויטש **החזן ר׳ יחיאל הלפרין** בפני אדמו״ר הרש״ב ואדמו״ר הריי״צ, בתפילת ״כתר״ של מוסף. **הרבי** לימד אותו את החסידים בשמחת תורה תשכ״ד, לפנות בוקר אחרי ההקפות, ובאותו יום עצמו פתח בו בקול בתפילת מוסף. לפי עדותו של ר׳ לב לייבמן, הרבי הוסיף לניגון את הפזמון (בבא) שלא הושר בליובאוויטש.
