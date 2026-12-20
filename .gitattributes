@@ -1,0 +1,3 @@
+# Append-only logs: two PRs that add different lines merge without a conflict
+# (docs/guidelines/github-workflow-recommendations.md section 4). Check the result for duplicates.
+docs/decisions/log.md merge=union

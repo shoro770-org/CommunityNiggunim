@@ -1,0 +1,26 @@
+# Path patterns that make a PR touch a critical topic (docs/guidelines/pr-owner-brief.md section 6).
+# Format: AREA <whitespace> glob. AREA is AUTH or HARNESS. "**" matches any number of directories.
+# Adding or changing a pattern is itself a HARNESS change.
+# The AUTH patterns are provisional: update them when the code layout exists.
+
+# AUTH: sign-in, sessions, permissions, community-admin accounts, isolation between communities
+AUTH    docs/**/*auth*
+AUTH    docs/**/*session*
+AUTH    docs/**/*permission*
+AUTH    **/auth/**
+AUTH    **/permissions/**
+AUTH    **/tenancy/**
+AUTH    **/firestore.rules
+AUTH    **/*.rules
+AUTH    **/supabase/migrations/**
+
+# HARNESS: anything that enforces or steers how sessions and CI behave
+HARNESS CLAUDE.md
+HARNESS docs/CONVENTIONS.md
+HARNESS docs/guidelines/**
+HARNESS docs/reference/hebrew-allowlist.txt
+HARNESS .github/**
+HARNESS .claude/**
+HARNESS .husky/**
+HARNESS .gitattributes
+HARNESS scripts/**
