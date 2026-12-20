@@ -1,0 +1,46 @@
+# WARNING: personal data of community members and secrets must NEVER be committed to this repo.
+# This includes credentials, tokens, member lists, contact details and database exports.
+# When in doubt, ignore it and ask the owner.
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local data and exports
+data/
+exports/
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+
+# Spreadsheet / CSV exports (anywhere outside docs/)
+*.xlsx
+*.xls
+*.csv
+!docs/**/*.xlsx
+!docs/**/*.xls
+!docs/**/*.csv
+
+# Logs
+*.log
+
+# Generic build / cache
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+.cache/
