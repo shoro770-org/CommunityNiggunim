@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { t } from '../../i18n';
+import { t, type MessageKey } from '../../i18n';
 import { youtubeId } from '../../youtube';
 
 export async function getStaticPaths() {
@@ -13,6 +13,9 @@ const { niggun } = Astro.props;
 const { data } = niggun;
 const { Content } = await render(niggun);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rv = data.rebbeVideo;
+const rvId = rv ? youtubeId(rv.youtube) : undefined;
+const hasSources = Boolean(data.chabadpedia || data.sheetMusic || data.sources.length > 0);
 const learnedOn = data.learnedOn
   ? new Intl.DateTimeFormat('he-IL', { dateStyle: 'long' }).format(data.learnedOn)
   : undefined;
@@ -32,9 +35,28 @@ const learnedOn = data.learnedOn
       {data.tags.length > 0 && (<div><dt>{t('niggun.tags')}</dt><dd>{data.tags.join(' · ')}</dd></div>)}
     </dl>
 
+    {rv && rvId && (
+      <section class="rebbe-video">
+        <span class="rebbe-video-label">{t(`rebbeVideo.${rv.label}` as MessageKey)}</span>
+        <figure class="video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${rvId}`}
+            title={rv.title}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+          <figcaption>
+            {rv.title} · <a href={rv.youtube} target="_blank" rel="noopener">{t('niggun.openOnYoutube')}</a>
+          </figcaption>
+        </figure>
+      </section>
+    )}
+
     {data.performances.length > 0 && (
       <section>
-        <h2>{t('niggun.performances')}</h2>
+        <h2>{rv ? t('niggun.otherPerformances') : t('niggun.performances')}</h2>
         <div class="videos">
           {data.performances.map((p) => {
             const id = youtubeId(p.youtube);
@@ -73,14 +95,33 @@ const learnedOn = data.learnedOn
       <Content />
     </section>
 
-    {(data.chabadpedia || data.sheetMusic || data.sources.length > 0) && (
-      <section>
+    {hasSources && (
+      <section class="sources-panel">
         <h2>{t('niggun.sources')}</h2>
-        <ul class="links">
-          {data.chabadpedia && (<li><a href={data.chabadpedia} target="_blank" rel="noopener">{t('niggun.chabadpedia')}</a></li>)}
-          {data.sheetMusic && (<li><a href={data.sheetMusic} target="_blank" rel="noopener">{t('niggun.sheetMusic')}</a></li>)}
-          {data.sources.map((s) => (<li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>))}
-        </ul>
+        <p class="muted">{t('niggun.sources.intro')}</p>
+        <div class="source-cards">
+          {data.chabadpedia && (
+            <a class="source-card" href={data.chabadpedia} target="_blank" rel="noopener">
+              <span class="source-icon" aria-hidden="true">📖</span>
+              <span class="source-title">{t('niggun.chabadpedia')}</span>
+              <span class="source-hint">{t('niggun.chabadpedia.hint')}</span>
+            </a>
+          )}
+          {data.sheetMusic && (
+            <a class="source-card" href={data.sheetMusic} target="_blank" rel="noopener">
+              <span class="source-icon" aria-hidden="true">🎼</span>
+              <span class="source-title">{t('niggun.sheetMusic')}</span>
+              <span class="source-hint">{t('niggun.sheetMusic.hint')}</span>
+            </a>
+          )}
+          {data.sources.map((x) => (
+            <a class="source-card" href={x.url} target="_blank" rel="noopener">
+              <span class="source-icon" aria-hidden="true">📜</span>
+              <span class="source-title">{x.title}</span>
+              <span class="source-hint">{t('niggun.source.hint')}</span>
+            </a>
+          ))}
+        </div>
       </section>
     )}
   </article>

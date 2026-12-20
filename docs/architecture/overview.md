@@ -17,7 +17,9 @@ The current shape of the site (M1: one community, static site).
 
 ## Niggun fields
 
-`title`, `pageAddress` (English URL name, equals the file name), `summary`, `composer`, `seferHaniggunim`, `learnedOn` (optional), `performances` (title + YouTube link, embedded with youtube-nocookie), `chabadpedia`, `lyrics`, `lyricsSource`, `tags`, `era` (generation on the chain), `lane` (`rebbeim` or `chassidim`), `origin` (one line for the chain), `color` (note color), `mood`, `sheetMusic`, `sources` (title + link), `draft`, and the Markdown body (story and background).
+`title`, `pageAddress` (English URL name, equals the file name), `summary`, `composer`, `seferHaniggunim`, `learnedOn` (optional), `rebbeVideo` (optional video of the niggun at the Rebbe's farbrengen, shown highlighted, with a heading choice), `performances` (title + YouTube link, embedded with youtube-nocookie), `chabadpedia`, `lyrics`, `lyricsSource`, `tags`, `era` (generation on the chain), `lane` (`rebbeim` or `chassidim`), `origin` (one line for the chain), `color` (note color), `mood`, `sheetMusic`, `sources` (title + link), `draft`, and the Markdown body (story and background).
+
+Other content files: `content/sayings.json` (chassidic sayings about niggunim with their sources; the one marked `hero` is the home page headline) and `content/rebbeim.json` (the Rebbeim on the chain: names, Hebrew dates of birth and passing with civil years, and a picture or book title page linked from Wikimedia Commons with its credit).
 
 ## Path to many communities
 
@@ -25,4 +27,5 @@ Not built yet. The intended step: one folder per community under `content/commun
 
 ## Changelog
 - 2026-12-20: New home page design chosen by the owner (staff, chain of generations, quick listening); new niggun fields for the chain.
+- 2026-12-20: Second round of owner feedback: sayings with sources, a chain grid with one column per Rebbe (eight generations, with threads to the niggunim), highlighted Rebbe videos, a prominent sources panel, and whole-row selection in quick listening.
 - 2026-12-20: First version (M1 static site).

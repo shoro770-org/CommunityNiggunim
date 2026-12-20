@@ -5,6 +5,10 @@ composer: "מיוחס לאדמו״ר הזקן (המילים: האריז״ל)"
 summary: "ניגון געגועים לסעודה שלישית של שבת, על פיוטו של האריז״ל. לפי המסורת החסידית, מעשרת הניגונים של אדמו״ר הזקן."
 seferHaniggunim: 10
 chabadpedia: "https://chabadpedia.co.il/index.php/%D7%A0%D7%99%D7%92%D7%95%D7%9F_%D7%91%D7%A0%D7%99_%D7%94%D7%99%D7%9B%D7%9C%D7%90"
+rebbeVideo:
+  label: "farbrengen"
+  title: "שרים ״בני היכלא״ בהתוועדות עם הרבי"
+  youtube: "https://www.youtube.com/watch?v=CoFwuvTuobI"
 performances:
   - title: "הרב יאיר כלב, מתוך האלבום ״עצם הנשמה״"
     youtube: "https://www.youtube.com/watch?v=MrQeTz9_E2Q"

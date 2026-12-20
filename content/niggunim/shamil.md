@@ -5,11 +5,15 @@ composer: "ניגון עממי שהרבי שמע מחסידים"
 summary: "ניגון ללא מילים שתחילתו געגועים וסופו תקווה. הרבי לימד אותו בשמחת תורה תשי״ט וסיפר את המשל שמאחוריו: הנשמה שירדה לעולם ומתגעגעת למקורה."
 seferHaniggunim: 302
 chabadpedia: "https://chabadpedia.co.il/index.php/%D7%A0%D7%99%D7%92%D7%95%D7%9F_%D7%A9%D7%90%D7%9E%D7%99%D7%9C"
+rebbeVideo:
+  label: "rebbe-sings"
+  title: "הרבי מנגן ״שאמיל״ בהתוועדות פורים תשי״ט"
+  youtube: "https://www.youtube.com/watch?v=vAywTQ0dIiM"
 performances:
-  - title: "הרבי מנגן ״שאמיל״ בהתוועדות פורים תשי״ט"
-    youtube: "https://www.youtube.com/watch?v=vAywTQ0dIiM"
   - title: "אברהם פריד"
     youtube: "https://www.youtube.com/watch?v=AopoD-H3kXM"
+  - title: "שמואל עלוש"
+    youtube: "https://www.youtube.com/watch?v=pudTI92XoF8"
 era: "rebbe"
 lane: "rebbeim"
 origin: "הרבי לימד בשמחת תורה תשי״ט"
@@ -20,8 +24,6 @@ sheetMusic: "https://www.nigunimbimbom.org/2110"
 sources:
   - title: "שיחת ליל שמחת תורה תשי״ט, תורת מנחם חלק כ״ד עמ׳ 133-134"
     url: "http://www.chabadlibrary.org/books/default.aspx?furl=/admur/tm/24/10/133"
-  - title: "האזנה לניגון באתר חב״ד.אורג (ניח״ח 4)"
-    url: "https://www.chabad.org/multimedia/music_cdo/aid/140724/jewish/Shamil.htm"
 ---
 
 **הרבי** לימד את ״שאמיל״ בליל שמחת תורה תשי״ט, לפנות בוקר אחרי ההקפות. לפני שלימד, סיפר את הסיפור ששמע מחסידים יחד עם הניגון.

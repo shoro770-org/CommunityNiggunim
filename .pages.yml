@@ -63,6 +63,25 @@ content:
             label: YouTube link
             type: string
             required: true
+      - name: rebbeVideo
+        label: Video with the Rebbe (optional, shown highlighted)
+        description: 'Only when there is a video of the Rebbe singing the niggun or of it being sung at his farbrengen.'
+        type: object
+        fields:
+          - name: label
+            label: Heading
+            type: select
+            options:
+              values:
+                - { value: rebbe-sings, label: The Rebbe sings }
+                - { value: sung-by-rebbe, label: Sung at the Rebbe's }
+                - { value: farbrengen, label: At a farbrengen with the Rebbe }
+          - name: title
+            label: Description
+            type: string
+          - name: youtube
+            label: YouTube link
+            type: string
       - name: chabadpedia
         label: Chabadpedia link
         type: string
@@ -81,7 +100,9 @@ content:
             - { value: alter-rebbe, label: Alter Rebbe }
             - { value: mitteler-rebbe, label: Mitteler Rebbe }
             - { value: tzemach-tzedek, label: Tzemach Tzedek }
-            - { value: rashab-rayatz, label: Rashab and Rayatz }
+            - { value: maharash, label: Rebbe Maharash }
+            - { value: rashab, label: Rebbe Rashab }
+            - { value: rayatz, label: Rebbe Rayatz }
             - { value: rebbe, label: The Rebbe }
       - name: lane
         label: Lane on the chain
@@ -152,3 +173,56 @@ content:
             label: Intro text
             type: text
             required: true
+
+  - name: sayings
+    label: Sayings about niggunim
+    type: file
+    path: content/sayings.json
+    description: 'Each saying needs a short English key, the text and its source. Mark one as the home page headline.'
+    fields:
+      - name: alter-rebbe-pen
+        label: Home page headline
+        type: object
+        fields: &saying
+          - { name: order, label: Order, type: number }
+          - { name: hero, label: Home page headline, type: boolean }
+          - { name: text, label: Text, type: text }
+          - { name: source, label: Source, type: string }
+      - { name: rayatz-three-levels, label: Saying 2, type: object, fields: *saying }
+      - { name: maharash-three-niggunim, label: Saying 3, type: object, fields: *saying }
+      - { name: hayom-yom-22-tammuz, label: Saying 4, type: object, fields: *saying }
+
+  - name: rebbeim
+    label: Rebbeim on the chain
+    type: file
+    path: content/rebbeim.json
+    fields:
+      - name: besht
+        label: Baal Shem Tov
+        type: object
+        fields: &rebbe
+          - { name: order, label: Order, type: number }
+          - { name: name, label: Short name, type: string }
+          - { name: fullName, label: Full name, type: string }
+          - { name: born, label: 'Hebrew date of birth (day, month, year)', type: string }
+          - { name: bornYear, label: Civil year of birth, type: number }
+          - { name: passed, label: 'Hebrew date of passing (leave empty for the Rebbe)', type: string }
+          - { name: passedYear, label: Civil year of passing, type: number }
+          - { name: image, label: Image link, type: string }
+          - name: imageKind
+            label: Image kind
+            type: select
+            options:
+              values:
+                - { value: portrait, label: Portrait }
+                - { value: title-page, label: Book title page }
+          - { name: imageCaption, label: Image caption, type: string }
+          - { name: imageSource, label: Image source page, type: string }
+          - { name: imageCredit, label: Image credit and license, type: string }
+      - { name: alter-rebbe, label: Alter Rebbe, type: object, fields: *rebbe }
+      - { name: mitteler-rebbe, label: Mitteler Rebbe, type: object, fields: *rebbe }
+      - { name: tzemach-tzedek, label: Tzemach Tzedek, type: object, fields: *rebbe }
+      - { name: maharash, label: Rebbe Maharash, type: object, fields: *rebbe }
+      - { name: rashab, label: Rebbe Rashab, type: object, fields: *rebbe }
+      - { name: rayatz, label: Rebbe Rayatz, type: object, fields: *rebbe }
+      - { name: rebbe, label: The Rebbe, type: object, fields: *rebbe }

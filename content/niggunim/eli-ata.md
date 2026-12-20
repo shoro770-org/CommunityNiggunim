@@ -11,8 +11,7 @@ performances:
   - title: "נמואל הרוש ואלאור ולנר"
     youtube: "https://www.youtube.com/watch?v=AkYja2ngnIg"
 lyrics: |
-  אֵ-לִי אַתָּה וְאוֹדֶךָּ
-  אֱלֹקַי אֲרוֹמְמֶךָּ
+  אֵ-לִי אַתָּה וְאוֹדֶךָּ, אֱלֹקַי אֲרוֹמְמֶךָּ
 lyricsSource: "תהלים קי״ח, כ״ח. נאמר בתפילת ההלל."
 era: "alter-rebbe"
 lane: "rebbeim"
@@ -21,9 +20,6 @@ color: "#4057c9"
 mood: "הודיה"
 tags: ["עשרת הניגונים", "פסח", "הלל"]
 sheetMusic: "https://www.nigunimbimbom.org/1753"
-sources:
-  - title: "האזנה לניגון באתר חב״ד.אורג (ניח״ח 1)"
-    url: "https://www.chabad.org/multimedia/music_cdo/aid/140683/jewish/Keili-Atoh.htm"
 ---
 
 ״אלי אתה״ נמנה עם **עשרת הניגונים** המיוחסים לאדמו״ר הזקן, מייסד חסידות חב״ד. המילים לקוחות מספר תהלים, מהפסוקים שאומרים בסוף ההלל, והן מביעות הודיה ורוממות לבורא.
