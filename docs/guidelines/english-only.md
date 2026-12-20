@@ -24,7 +24,7 @@ Exempt paths (`scripts/english-only.config`, owner decision D-001):
 - Hebrew translation files (`**/locales/he.*`, `**/locales/he/**`; provisional until the i18n layout is chosen). **Translation keys are always English**; only the values are Hebrew. The UI is Hebrew (RTL), so its texts are managed as key + translation.
 - Test data (`**/test/fixtures/**`, `e2e/fixtures/**`): invented Hebrew strings such as sample niggun names or UI text that tests compare as written. The prose around them (descriptions, titles, comments) stays English. Test code files are not exempt: Hebrew in a code comment fails the check, and a test reads its Hebrew strings from a fixture path.
 
-Niggun content (names, descriptions, lyrics, community notes) is user data: it lives in the app's database, not in repository files. If a seed or sample-content file is ever needed in the repo, its path is added as an exempt path by an owner decision.
+- Niggun content and community settings (`content/**`): Hebrew user content edited by admins through Pages CMS (owner decision D-003). Only content files go there; code and docs stay English.
 
 There are no other exempt paths. Adding one is an owner decision and goes in the decision log.
 
@@ -82,4 +82,5 @@ Ways to allow Hebrew, from narrowest to widest:
 - "Translation keys are English" is a convention for now; the check does not read translation files.
 
 ## Changelog
+- 2026-12-20: `content/**` exempt: niggun content lives in the repository for M1 (D-003).
 - 2026-12-20: Adopted from an earlier project of the owner (cflow) and adapted: exempt paths for this project (D-001).

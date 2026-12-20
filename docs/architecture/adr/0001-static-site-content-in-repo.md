@@ -1,5 +1,5 @@
 # 0001 Static site with niggun content as files in the repository
-Status: draft
+Status: accepted
 Date: 2026-12-20
 Owner: architect
 
@@ -17,7 +17,7 @@ Option 1 for M1.
 Free, no servers or accounts to run, no sign-in code to secure (admins use their GitHub accounts), every change is versioned and reversible, and it ships today. Option 2 is only needed once communities must sign up and manage private data on their own.
 
 ## Consequences
-- Niggun content (Hebrew) lives in `content/`; the English-only check needs `content/**` as an exempt path (owner decision, see D-003).
+- Niggun content (Hebrew) lives in `content/`; `content/**` is an exempt path of the English-only check (owner decision D-003).
 - Admins need a GitHub account with write access to the repository.
 - Moving to option 2 later means importing the Markdown files into the database; the field list in `src/content.config.ts` is the migration map.
 

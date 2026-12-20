@@ -53,7 +53,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const count = document.getElementById('count')!;
     const empty = document.getElementById('empty')!;
     // Strip Hebrew vowel points and quote marks so spelling variants still match.
-    const norm = (s: string) => s.normalize('NFKD').replace(/[\u0591-\u05C7'"׳״`]/g, '').toLowerCase();
+    const norm = (s: string) => s.normalize('NFKD').replace(/[\u0591-\u05C7\u05F3\u05F4'"`]/g, '').toLowerCase();
     input.addEventListener('input', () => {
       const q = norm(input.value.trim());
       let shown = 0;
